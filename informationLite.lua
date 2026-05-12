@@ -5,9 +5,11 @@ GS_ItemTypes = {
 	["INVTYPE_2HWEAPON"]      = { ["SlotMOD"] = 2.0000, ["ItemSlot"] = 16, ["Enchantable"] = true  },
 	["INVTYPE_WEAPONMAINHAND"]= { ["SlotMOD"] = 1.0000, ["ItemSlot"] = 16, ["Enchantable"] = true  },
 	["INVTYPE_WEAPONOFFHAND"] = { ["SlotMOD"] = 1.0000, ["ItemSlot"] = 17, ["Enchantable"] = true  },
-	["INVTYPE_RANGED"]        = { ["SlotMOD"] = 0.3164, ["ItemSlot"] = 18, ["Enchantable"] = true  },
+	-- INVTYPE_RANGED = wands. Wands cannot be enchanted in WotLK 3.3.5.
+	["INVTYPE_RANGED"]        = { ["SlotMOD"] = 0.3164, ["ItemSlot"] = 18, ["Enchantable"] = false },
 	["INVTYPE_THROWN"]        = { ["SlotMOD"] = 0.3164, ["ItemSlot"] = 18, ["Enchantable"] = false },
-	["INVTYPE_RANGEDRIGHT"]   = { ["SlotMOD"] = 0.3164, ["ItemSlot"] = 18, ["Enchantable"] = false },
+	-- INVTYPE_RANGEDRIGHT = bows, guns, crossbows. Hunters CAN apply scopes in WotLK 3.3.5.
+	["INVTYPE_RANGEDRIGHT"]   = { ["SlotMOD"] = 0.3164, ["ItemSlot"] = 18, ["Enchantable"] = true  },
 	["INVTYPE_SHIELD"]        = { ["SlotMOD"] = 1.0000, ["ItemSlot"] = 17, ["Enchantable"] = true  },
 	["INVTYPE_WEAPON"]        = { ["SlotMOD"] = 1.0000, ["ItemSlot"] = 36, ["Enchantable"] = true  },
 	["INVTYPE_HOLDABLE"]      = { ["SlotMOD"] = 1.0000, ["ItemSlot"] = 17, ["Enchantable"] = false },
@@ -35,7 +37,7 @@ GS_DefaultSettings = {
 	["Compare"] = -1,
 	["Level"]   = -1,
 	["Average"] = -1,
-	["Detail"]  = -1,  -- FIX: was checked in code but missing from defaults (always nil = always off)
+	["Detail"]  = -1,
 }
 
 
@@ -67,7 +69,6 @@ GS_Special = {
 	["Andresh"]       = { ["Realm"] = "Uldaman",            ["Type"] = "B" },
 	["Atelyn"]        = { ["Realm"] = "Thunderhorn",        ["Type"] = "B" },
 	["UltraJames"]    = { ["Realm"] = "Stormscale",         ["Type"] = "B" },
-	-- FIX: ["Dalha"] was duplicated; kept the first entry only
 	["Dalha"]         = { ["Realm"] = "Dragonblight",       ["Type"] = "B" },
 	["Delitahyral"]   = { ["Realm"] = "Shandris",           ["Type"] = "B" },
 	["Deathhaeven"]   = { ["Realm"] = "Eldre'thalas",       ["Type"] = "B" },
@@ -76,7 +77,6 @@ GS_Special = {
 	["Tentontotem"]   = { ["Realm"] = "Destromath",         ["Type"] = "B" },
 	["GryphonMD"]     = { ["Realm"] = "Kargath",            ["Type"] = "B" },
 	["Judeondethus"]  = { ["Realm"] = "Detheroc",           ["Type"] = "B" },
-	-- FIX: ["Greatmelinko"] was duplicated; kept one entry
 	["Greatmelinko"]  = { ["Realm"] = "Detheroc",           ["Type"] = "B" },
 	["Eshia"]         = { ["Realm"] = "Stormreaver",        ["Type"] = "B" },
 	["Hiivolt"]       = { ["Realm"] = "Detheroc",           ["Type"] = "B" },
@@ -104,11 +104,9 @@ GS_Special = {
 	["Cayman"]        = { ["Realm"] = "Shandris",           ["Type"] = "B" },
 	["Verîx"]         = { ["Realm"] = "Stormreaver",        ["Type"] = "B" },
 	["Asulla"]        = { ["Realm"] = "Stormreaver",        ["Type"] = "B" },
-	-- FIX: ["Halcyana"] was duplicated with conflicting Types (B and E); kept E (later/intentional)
 	["Halcyana"]      = { ["Realm"] = "Detheroc",           ["Type"] = "E" },
-	-- FIX: ["Midiga"] was duplicated with conflicting Realms; kept IceCrown (later entry)
 	["Midiga"]        = { ["Realm"] = "IceCrown",           ["Type"] = "B" },
-	["Drgoodhead"]    = { ["Realm"] = "Stormreaver",        ["Type"] = "B" }, -- FIX: removed trailing space in key
+	["Drgoodhead"]    = { ["Realm"] = "Stormreaver",        ["Type"] = "B" },
 	["Squirrelly"]    = { ["Realm"] = "Elune",              ["Type"] = "B" },
 	["Atewheaties"]   = { ["Realm"] = "Elune",              ["Type"] = "B" },
 	["Shz"]           = { ["Realm"] = "Gorefiend",          ["Type"] = "B" },
@@ -135,7 +133,6 @@ GS_Special = {
 	["Lonnie"]        = { ["Realm"] = "Draenor",            ["Type"] = "B" },
 	["Millantis"]     = { ["Realm"] = "Archimonde",         ["Type"] = "B" },
 	["Benzy"]         = { ["Realm"] = "Alterac Mountains",  ["Type"] = "B" },
-	-- FIX: ["Deaddolly"] was duplicated; kept one entry
 	["Deaddolly"]     = { ["Realm"] = "Windrunner",         ["Type"] = "B" },
 	["Erd"]           = { ["Realm"] = "Burning Legion",     ["Type"] = "B" },
 	["Enigmà"]        = { ["Realm"] = "Darksorrow",         ["Type"] = "B" },
@@ -177,7 +174,7 @@ GS_Special = {
 	["Stevelrwin"]    = { ["Realm"] = "Aggramar",           ["Type"] = "B" },
 	["Facerollftw"]   = { ["Realm"] = "Aggramar",           ["Type"] = "B" },
 	["Healsforhugs"]  = { ["Realm"] = "Aggramar",           ["Type"] = "B" },
-	["Droodzz"]       = { ["Realm"] = "Burning Legion",     ["Type"] = "B" }, -- FIX: was "Bruning Legion"
+	["Droodzz"]       = { ["Realm"] = "Burning Legion",     ["Type"] = "B" },
 	["Arxkanite"]     = { ["Realm"] = "Detheroc",           ["Type"] = "A" },
 	["Josephsmith"]   = { ["Realm"] = "Detheroc",           ["Type"] = "B" },
 	["Choku"]         = { ["Realm"] = "Magtheridon",        ["Type"] = "B" },
