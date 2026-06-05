@@ -1,4 +1,5 @@
 # GearScoreLite 3x06
+<img width="1024" height="1024" alt="Gearscore Lite Logo" src="https://github.com/user-attachments/assets/6d768b58-eb8e-4b6b-908f-7dcfee3494d0" />
 
 A lightweight World of Warcraft 3.3.5 (WotLK) addon that calculates and displays gear scores for players and items. Verified for use on **Warmane** (and any standard WotLK 3.3.5 private server).
 
